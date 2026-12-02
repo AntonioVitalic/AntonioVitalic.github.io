@@ -191,6 +191,8 @@ html:has(.menu[open]) { overflow: hidden; }
 
 /* The solid area behind the destinations. */
 .deck { --planet: calc(min(100vw - 2.5rem, max(18.5rem, 52dvh)) * 12 / 19); }
+/* On very narrow phones, the stripe moves down so the names under the map stay clear. */
+@media (width < 24rem) { .deck { --planet: calc(min(100vw - 2.5rem, max(18.5rem, 52dvh)) * 12 / 19 + 0.5rem); } }
 .deck::before, .deck::after {
   content: "";
   position: absolute;
@@ -232,6 +234,7 @@ html:has(.menu[open]) { overflow: hidden; }
     translate: -50% calc(1.375rem - 100%);
   }
 }
+.map-point.secret { animation: appear 0.8s ease-out both; }
 .map-label {
   padding: 0.1rem 0.3rem;
   background: color-mix(in srgb, var(--sky) 80%, transparent);

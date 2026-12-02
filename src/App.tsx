@@ -1,7 +1,8 @@
 import { Briefcase, Gamepad2, Moon, Sun } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { MobileMenu } from './components/MobileMenu'
-import { nav, type Lang, type Text } from './content'
+import { links, nav, type Lang, type Text } from './content'
+import { useKonamiCode } from './hooks/useKonamiCode'
 import { store, tr } from './lang'
 import { NormalMode } from './modes/NormalMode'
 
@@ -32,6 +33,7 @@ export default function App() {
   const t = (text: Text) => tr(text, lang)
 
   useEffect(() => { root.lang = lang }, [root, lang])
+  useKonamiCode(() => open(links.secret, '_blank', 'noopener,noreferrer'))
   useEffect(() => { root.classList.toggle('dark', dark) }, [root, dark])
   useEffect(() => { root.dataset.mode = mode }, [root, mode])
 

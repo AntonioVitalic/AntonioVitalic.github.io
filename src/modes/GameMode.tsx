@@ -15,14 +15,18 @@ const action = 'slant inline-flex items-center gap-2 px-6 py-3.5 font-semibold'
 const tilt = 23
 const orbit = { rx: 74, ry: 74 * Math.sin((tilt * Math.PI) / 180), angle: 17 }
 const turn = (orbit.angle * Math.PI) / 180
-const places = [205, 325, 45, 125].map((degrees) => {
+/** The position of an angle on the orbit, in percentages of the map. */
+const placeAt = (degrees: number) => {
   const a = (degrees * Math.PI) / 180
   const x = orbit.rx * Math.cos(a)
   const y = orbit.ry * Math.sin(a)
   const left = 95 + x * Math.cos(turn) - y * Math.sin(turn)
   const top = 60 + x * Math.sin(turn) + y * Math.cos(turn)
   return { left: `${(left / 190) * 100}%`, top: `${(top / 120) * 100}%` }
-})
+}
+const places = [205, 325, 45, 125].map(placeAt)
+// The secret destination appears at the top of the orbit after exploring the other four.
+const secretPlace = placeAt(265)
 
 export default function GameMode({ lang }: { lang: Lang }) {
   const [selected, setSelected] = useState(0)
@@ -62,6 +66,8 @@ export default function GameMode({ lang }: { lang: Lang }) {
       started.current = true
       return
     }
+    // Each view starts at the top, also when coming back to the map.
+    scrollTo({ top: 0, behavior: 'instant' })
     if (view === null) items.current[selected]?.focus({ preventScroll: true })
     else heading.current?.focus({ preventScroll: true })
     // The selected item doesn't change while a destination is open.
@@ -133,6 +139,14 @@ export default function GameMode({ lang }: { lang: Lang }) {
               <span className="orbit-marker pointer-events-none absolute size-0" style={places[selected]}>
                 <span className="absolute -top-4 -left-4 size-8 rotate-45 border-2 border-star" />
               </span>
+              {complete && (
+                <a href={links.secret} target="_blank" rel="noreferrer" tabIndex={-1} data-label="above" className="map-point secret text-star" style={secretPlace}>
+                  <span className="grid size-11 place-items-center">
+                    <span className="size-3 rotate-45 bg-star" />
+                  </span>
+                  <span className="map-label">???</span>
+                </a>
+              )}
             </div>
 
             <div className="min-w-0">
@@ -169,6 +183,13 @@ export default function GameMode({ lang }: { lang: Lang }) {
                     ? t({ es: '¡Mapa completo! Gracias por explorar.', en: 'Map complete! Thanks for exploring.' })
                     : t({ es: `Destinos explorados: ${visited.size} de ${nav.length}`, en: `Destinations explored: ${visited.size} of ${nav.length}` })}
                 </p>
+                {complete && (
+                  <p className="enter mt-1.5">
+                    <a href={links.secret} target="_blank" rel="noreferrer" className="text-link font-semibold text-star">
+                      {t({ es: 'Desbloqueaste un destino secreto', en: 'You unlocked a secret destination' })}
+                    </a>
+                  </p>
+                )}
                 <p className="mt-4 hidden flex-wrap items-center gap-x-5 gap-y-2 text-sm pointer-fine:flex">
                   <Hint keys={['↑', '↓']}>{t({ es: 'Elegir', en: 'Choose' })}</Hint>
                   <Hint keys={['Enter']}>{t({ es: 'Viajar', en: 'Travel' })}</Hint>

@@ -113,6 +113,22 @@ test('opens destinations from the map', async ({ page }) => {
     await page.getByRole('button', { name: 'Volver al mapa' }).click()
   }
   await expect(page.getByRole('status')).toHaveText('¡Mapa completo! Gracias por explorar.')
+
+  // Exploring everything unlocks a secret destination.
+  await expect(page.getByRole('link', { name: 'Desbloqueaste un destino secreto' })).toHaveAttribute('href', 'https://users.dcc.uchile.cl/~avitalic/')
+  await expect(page.locator('.map-point.secret')).toBeVisible()
+})
+
+test('opens the secret page with the Konami code', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Needs a keyboard')
+  await page.context().route('https://users.dcc.uchile.cl/**', (route) => route.fulfill({ body: 'ok' }))
+  await page.goto('/?lang=es')
+
+  const popup = page.waitForEvent('popup')
+  for (const key of ['ArrowUp', 'ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']) {
+    await page.keyboard.press(key)
+  }
+  expect((await popup).url()).toBe('https://users.dcc.uchile.cl/~avitalic/')
 })
 
 test('keeps the stars moving', async ({ page, isMobile }) => {

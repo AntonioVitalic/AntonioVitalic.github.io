@@ -4,6 +4,8 @@ export type Text = string | Readonly<Record<Lang, string>>
 export const links = {
   github: 'https://github.com/AntonioVitalic',
   linkedin: 'https://www.linkedin.com/in/antonio-vitalic-b7a5471a0/',
+  // The easter eggs open this page, the joke that this site used to show.
+  secret: 'https://users.dcc.uchile.cl/~avitalic/',
 } as const
 
 export const intro: Text = {
