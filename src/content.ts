@@ -8,6 +8,14 @@ export const links = {
   secret: 'https://users.dcc.uchile.cl/~avitalic/',
 } as const
 
+export const email = 'antonio.vitalic@ug.uchile.cl'
+
+/** Public CVs, without ID number or phone. */
+export const cv: Readonly<Record<Lang, string>> = {
+  es: '/cv/CV_Antonio_Vitalic.pdf',
+  en: '/cv/Resume_Antonio_Vitalic.pdf',
+}
+
 export const intro: Text = {
   es: 'Ingeniero Civil en Computación y Licenciado en Ciencias, mención en Astronomía, de la Universidad de Chile. Desarrollo aplicaciones web con Python, Django, React y Next.js.',
   en: 'Computer Science Engineer with a B.Sc. in Astronomy from Universidad de Chile. I build web applications with Python, Django, React, and Next.js.',

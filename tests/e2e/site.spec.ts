@@ -85,6 +85,21 @@ test('goes to a section from the phone menu', async ({ page, isMobile }) => {
   await expect(page.getByRole('heading', { level: 2, name: 'Experiencia' })).toBeInViewport()
 })
 
+test('offers email and the public CV in each language', async ({ page, request }) => {
+  await page.goto('/?lang=es')
+  await expect(page.locator('#contact').getByRole('link', { name: 'antonio.vitalic@ug.uchile.cl' })).toHaveAttribute('href', 'mailto:antonio.vitalic@ug.uchile.cl')
+  await expect(page.locator('#contact').getByRole('link', { name: 'Descargar CV' })).toHaveAttribute('href', '/cv/CV_Antonio_Vitalic.pdf')
+
+  await page.goto('/?lang=en')
+  await expect(page.locator('#contact').getByRole('link', { name: 'Download resume' })).toHaveAttribute('href', '/cv/Resume_Antonio_Vitalic.pdf')
+
+  for (const file of ['/cv/CV_Antonio_Vitalic.pdf', '/cv/Resume_Antonio_Vitalic.pdf']) {
+    const response = await request.get(file)
+    expect(response.ok()).toBe(true)
+    expect((await response.body()).subarray(0, 4).toString()).toBe('%PDF')
+  }
+})
+
 test('shows the name of each destination on the map', async ({ page }) => {
   await page.goto('/?lang=es&mode=game')
   await expect(page.locator('.map-label')).toHaveText(['Proyectos', 'Experiencia', 'Formación', 'Contacto'])

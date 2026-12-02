@@ -1,6 +1,6 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Download, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { mandelbrot, type Lang, type Project } from '../content'
+import { cv, mandelbrot, type Lang, type Project } from '../content'
 import { tr } from '../lang'
 import { MapaGraph } from './MapaGraph'
 
@@ -13,13 +13,18 @@ export function Stack({ items }: { items: readonly string[] }) {
   )
 }
 
-export function TextLink({ href, children }: { href: string; children: ReactNode }) {
+export function TextLink({ href, children, icon: Icon = ArrowUpRight, download }: { href: string; children: ReactNode; icon?: LucideIcon; download?: boolean }) {
   return (
-    <a href={href} className="text-link">
+    <a href={href} download={download || undefined} className="text-link [overflow-wrap:anywhere]">
       {children}{' '}
-      <ArrowUpRight size={17} aria-hidden="true" className="inline align-[-0.15em]" />
+      <Icon size={17} aria-hidden="true" className="inline align-[-0.15em]" />
     </a>
   )
+}
+
+/** Downloads the public CV in the page's language. */
+export function CvLink({ lang }: { lang: Lang }) {
+  return <TextLink href={cv[lang]} icon={Download} download>{tr({ es: 'Descargar CV', en: 'Download resume' }, lang)}</TextLink>
 }
 
 export function ProjectText({ project, lang }: { project: Project; lang: Lang }) {
