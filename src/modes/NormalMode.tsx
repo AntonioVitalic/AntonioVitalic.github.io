@@ -1,9 +1,10 @@
+import { Mail } from 'lucide-react'
 import type { ReactNode } from 'react'
 import LineSidebar from '../components/reactbits/LineSidebar'
 import { HeroScene } from '../components/HeroScene'
 import { TechLogos } from '../components/TechLogos'
-import { ProjectText, ProjectVisual, Stack, TextLink } from '../components/ui'
-import { education, intro, jobs, links, nav, projects, skills, type Lang, type Text } from '../content'
+import { CvLink, ProjectText, ProjectVisual, Stack, TextLink } from '../components/ui'
+import { education, email, intro, jobs, links, nav, projects, skills, type Lang, type Text } from '../content'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { tr } from '../lang'
 
@@ -43,9 +44,10 @@ export function NormalMode({ lang }: { lang: Lang }) {
               <p className="text-xl font-semibold sm:text-2xl">Full Stack Developer</p>
               <p className="mt-3 text-lg leading-relaxed text-pretty text-white/85">{t(intro)}</p>
             </div>
-            <p className="flex gap-7 text-lg">
+            <p className="flex flex-wrap gap-x-7 gap-y-3 text-lg">
               <TextLink href={links.linkedin}>LinkedIn</TextLink>
               <TextLink href={links.github}>GitHub</TextLink>
+              <CvLink lang={lang} />
             </p>
           </div>
         </div>
@@ -129,11 +131,13 @@ export function NormalMode({ lang }: { lang: Lang }) {
           <Section id="contact" title={t({ es: 'Contacto', en: 'Contact' })}>
             <div className="border-t border-line pt-10">
               <p className="wide max-w-[40rem] text-3xl leading-tight font-semibold tracking-[-0.02em] text-balance sm:text-4xl">
-                {t({ es: 'La mejor forma de contactarme es por LinkedIn.', en: 'The best way to reach me is on LinkedIn.' })}
+                {t({ es: 'La mejor forma de contactarme es por correo.', en: 'The best way to reach me is by email.' })}
               </p>
               <p className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-lg">
-                <TextLink href={links.linkedin}>{t({ es: 'Contáctame', en: 'Contact me' })}</TextLink>
+                <TextLink href={`mailto:${email}`} icon={Mail}>{email}</TextLink>
+                <TextLink href={links.linkedin}>LinkedIn</TextLink>
                 <TextLink href={links.github}>GitHub</TextLink>
+                <CvLink lang={lang} />
               </p>
             </div>
           </Section>

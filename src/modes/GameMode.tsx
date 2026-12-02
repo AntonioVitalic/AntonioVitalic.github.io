@@ -1,11 +1,11 @@
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Download, Mail } from 'lucide-react'
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import Galaxy from '../components/reactbits/Galaxy'
 import TargetCursor from '../components/reactbits/TargetCursor'
 import ParticleSaturn from '../components/originkit/ParticleSaturn'
 import { TechSky } from '../components/TechSky'
 import { ProjectText, ProjectVisual, Stack, TextLink } from '../components/ui'
-import { education, jobs, links, nav, projects, skills, type Lang, type Text } from '../content'
+import { cv, education, email, jobs, links, nav, projects, skills, type Lang, type Text } from '../content'
 import { tr } from '../lang'
 
 const delay = (seconds: number) => ({ '--delay': `${seconds}s` }) as CSSProperties
@@ -307,10 +307,21 @@ function Destination({ id, lang }: { id: string; lang: Lang }) {
   return (
     <div className="panel bg-field p-7 sm:p-12">
       <h2 className="display text-[clamp(1.45rem,7.4vw,3.5rem)]">{t({ es: 'Conversemos', en: "Let's talk" })}</h2>
-      <p className="mt-5 text-lg">{t({ es: 'La mejor forma de contactarme es por LinkedIn.', en: 'The best way to reach me is on LinkedIn.' })}</p>
+      <p className="mt-5 text-lg">
+        {t({ es: 'La mejor forma de contactarme es por correo: ', en: 'The best way to reach me is by email: ' })}
+        <a href={`mailto:${email}`} className="font-semibold [overflow-wrap:anywhere] underline underline-offset-4">{email}</a>
+      </p>
       <div className="mt-8 flex flex-wrap gap-x-5 gap-y-4 pl-1.5">
-        <a href={links.linkedin} className={`${action} text-[#071033] [--slant:var(--star)]`}>{t({ es: 'Contáctame por LinkedIn', en: 'Contact me on LinkedIn' })}</a>
+        <a href={`mailto:${email}`} className={`${action} text-[#071033] [--slant:var(--star)]`}>
+          <Mail size={18} aria-hidden="true" />
+          {t({ es: 'Escríbeme', en: 'Email me' })}
+        </a>
+        <a href={links.linkedin} className={`${action} [--slant:var(--page)]`}>LinkedIn</a>
         <a href={links.github} className={`${action} [--slant:var(--page)]`}>GitHub</a>
+        <a href={cv[lang]} download className={`${action} [--slant:var(--page)]`}>
+          <Download size={18} aria-hidden="true" />
+          {t({ es: 'Descargar CV', en: 'Download resume' })}
+        </a>
       </div>
     </div>
   )
