@@ -1,0 +1,261 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+@font-face {
+  font-family: "Heavitas";
+  src: url("./assets/fonts/Heavitas.ttf") format("truetype");
+  font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Normal mode: neutral colors and one gold accent. */
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --card: #f5f5f5;
+  --ink: #141414;
+  --soft: #5f5f5f;
+  --line: #dddddd;
+  --strong: #a8a8a8;
+  --chip: #e9e9e9;
+  --accent: #85550f;
+  --on-accent: #ffffff;
+  --sky: #070d2b;
+  --star: #ffc46b;
+  --ring: #a8690f;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --card: #141414;
+  --ink: #eeeeec;
+  --soft: #a0a09c;
+  --line: #2a2a29;
+  --strong: #595957;
+  --chip: #232322;
+  --accent: #e8b873;
+  --on-accent: #171006;
+  --ring: #e8b873;
+}
+
+/* Game mode: always dark, with its own colors. */
+[data-mode="game"] {
+  color-scheme: dark;
+  --page: #04071a;
+  --card: #0b1233;
+  --ink: #f5f8ff;
+  --soft: #b4c0e4;
+  --line: #24306a;
+  --strong: #45559c;
+  --chip: #1a2558;
+  --accent: #8fd3ff;
+  --on-accent: #04102b;
+  --field: #1433d2;
+  --sky: #04071a;
+  --ring: #ffc46b;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-strong: var(--strong);
+  --color-chip: var(--chip);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-field: var(--field);
+  --color-sky: var(--sky);
+  --color-star: var(--star);
+  --font-sans: "Archivo Variable", Arial, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--page); color: var(--ink); font-size: 1.0625rem; line-height: 1.6; overflow-x: clip; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .hero :focus-visible, [data-mode="game"] :focus-visible { outline-color: #fff; }
+}
+
+@utility frame {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
+}
+
+/* Heavitas only has capital letters, so it is limited to names and titles. */
+@utility title {
+  font-family: "Heavitas", "Archivo Variable", Arial, sans-serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* Wider letters for large sentences. */
+@utility wide {
+  font-stretch: 115%;
+}
+
+.hero { min-height: min(52rem, calc(100svh - 4rem)); }
+
+.text-link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.15s;
+
+  &:hover { text-decoration-color: currentColor; }
+}
+
+/* Technologies: comma-separated text, or slanted labels in game mode. */
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.4em;
+  color: var(--soft);
+
+  > li:not(:last-child)::after { content: ","; }
+}
+[data-mode="game"] .stack {
+  gap: 0.5rem 0.75rem;
+  padding-left: 0.25rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+
+  > li { position: relative; isolation: isolate; padding: 0.25rem 0.75rem; }
+  > li::after { content: none !important; }
+  > li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--chip); transform: skewX(-12deg); }
+}
+
+.points {
+  display: grid;
+  gap: 0.4rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+
+  > li::marker { color: var(--accent); }
+}
+
+.panel { border-radius: 3px; }
+[data-mode="game"] .panel {
+  --cut: 1.5rem;
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden auto;
+  background: var(--page);
+  color: var(--ink);
+}
+html:has(.menu[open]) { overflow: hidden; }
+
+/* ---------- Game mode ---------- */
+
+/* Heavitas has no italic style, so the browser slants it. */
+@utility display {
+  font-family: "Heavitas", "Archivo Variable", Arial, sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+/* A slanted background that keeps its text straight. */
+@utility slant {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--slant, transparent);
+    transform: skewX(-12deg);
+    transition: transform 0.2s, background-color 0.2s;
+  }
+  &:is(a, button):hover::before { transform: skewX(-18deg) scaleX(1.02); }
+}
+
+/* The solid area behind the destinations. */
+.deck { --planet: calc(min(100vw - 2.5rem, max(18.5rem, 52dvh)) * 12 / 19); }
+.deck::before, .deck::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  animation: slide 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.deck::before { background: var(--field); clip-path: polygon(0 calc(var(--planet) + 2.4rem), 100% calc(var(--planet) + 0.6rem), 100% 100%, 0 100%); }
+.deck::after { background: var(--star); clip-path: polygon(0 calc(var(--planet) + 1.9rem), 100% calc(var(--planet) + 0.1rem), 100% calc(var(--planet) + 0.4rem), 0 calc(var(--planet) + 2.2rem)); animation-delay: 0.1s; }
+@media (width >= 64rem) {
+  .deck::before { clip-path: polygon(0 0, 53% 0, 40% 100%, 0 100%); }
+  .deck::after { clip-path: polygon(53.8% 0, 54.4% 0, 41.4% 100%, 40.8% 100%); }
+}
+
+.destination {
+  transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.15s;
+
+  &::before { transform: skewX(-12deg) scaleX(0); transform-origin: left; }
+  &[data-selected="true"] {
+    translate: 1rem 0;
+    color: #071033;
+    --slant: var(--star);
+  }
+  &[data-selected="true"]::before, &[data-selected="true"]:hover::before { transform: skewX(-12deg); }
+}
+
+/* Destinations on the map. The 2.75rem diamond area stays centered on the orbit. */
+.map-point {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  translate: -50% -1.375rem;
+  transition: color 0.15s;
+
+  &[data-label="above"] {
+    flex-direction: column-reverse;
+    translate: -50% calc(1.375rem - 100%);
+  }
+}
+.map-label {
+  padding: 0.1rem 0.3rem;
+  background: color-mix(in srgb, var(--sky) 80%, transparent);
+  font-size: clamp(0.75rem, 0.55rem + 1.2cqw, 1rem);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.orbit-marker { transition: left 0.55s cubic-bezier(0.3, 0.9, 0.3, 1), top 0.55s cubic-bezier(0.3, 0.9, 0.3, 1); }
+
+.sky-line {
+  stroke: #ffffff99;
+  stroke-width: 1.75;
+  animation: appear 0.5s ease-out both;
+}
+
+.enter { animation: enter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--delay, 0s); }
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes slide { from { transform: translateX(-60%); } }
+@keyframes enter { from { opacity: 0; transform: translateX(-2rem); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
