@@ -26,7 +26,7 @@ const modes = [
 
 export default function App() {
   const root = document.documentElement
-  const [lang, setLang] = useState<Lang>(() => (root.lang === 'en' ? 'en' : 'es'))
+  const [lang, setLang] = useState<Lang>(() => (root.lang === 'es' ? 'es' : 'en'))
   const [dark, setDark] = useState(() => root.classList.contains('dark'))
   const [mode, setMode] = useState<Mode>(() => (root.dataset.mode === 'game' ? 'game' : 'normal'))
   const game = mode === 'game'

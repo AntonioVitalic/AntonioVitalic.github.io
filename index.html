@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="es" class="dark" data-mode="normal">
+<html lang="en" class="dark" data-mode="normal">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Antonio Vitalic · Full Stack Developer</title>
-    <meta name="description" content="Portafolio de Antonio Vitalic, Full Stack Developer e Ingeniero Civil en Computación de la Universidad de Chile. Python, Django, React y Next.js." />
+    <meta name="description" content="Portfolio of Antonio Vitalic, Full Stack Developer and Computer Science Engineer from Universidad de Chile. Python, Django, React and Next.js." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Antonio Vitalic · Full Stack Developer" />
-    <meta property="og:description" content="Proyectos con Python, Django, React, TypeScript y Neo4j." />
+    <meta property="og:description" content="Projects with Python, Django, React, TypeScript and Neo4j." />
     <meta property="og:url" content="https://antoniovitalic.github.io/" />
     <link rel="canonical" href="https://antoniovitalic.github.io/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
-      // Applies the saved theme and language before the first paint. Game mode only opens from a ?mode=game link.
+      // Applies the saved theme and language before the first paint. English is the default. Game mode only opens from a ?mode=game link.
       (() => {
         const root = document.documentElement
         let theme = null
@@ -23,7 +23,7 @@
           if (lang !== 'es' && lang !== 'en') lang = localStorage.getItem('lang')
         } catch {}
         if (theme === 'light') root.classList.remove('dark')
-        if (lang === 'en') root.lang = 'en'
+        if (lang === 'es') root.lang = 'es'
         if (query.get('mode') === 'game') root.dataset.mode = 'game'
       })()
     </script>
