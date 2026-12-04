@@ -41,7 +41,7 @@ test('opens in normal mode, even after using game mode', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-mode', 'normal')
 
-  await page.getByRole('button', { name: 'Juego' }).click()
+  await page.getByRole('button', { name: 'Game' }).click()
   await expect(page.locator('.destination')).toHaveCount(4)
 
   await page.reload()
@@ -49,14 +49,17 @@ test('opens in normal mode, even after using game mode', async ({ page }) => {
   await expect(page.locator('.destination')).toHaveCount(0)
 })
 
-test('remembers the language and theme', async ({ page, isMobile }) => {
+test('opens in English and remembers the language and theme', async ({ page, isMobile }) => {
   await page.goto('/')
-  if (isMobile) await page.getByRole('button', { name: 'Abrir menú' }).click()
-  await page.getByRole('button', { name: 'English' }).click()
-  await page.getByRole('button', { name: 'Use light theme' }).click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('#contact').getByRole('link', { name: 'Download resume' })).toHaveAttribute('href', '/cv/Resume_Antonio_Vitalic.pdf')
+
+  if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()
+  await page.getByRole('button', { name: 'Español' }).click()
+  await page.getByRole('button', { name: 'Usar tema claro' }).click()
 
   await page.reload()
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es')
   await expect(page.locator('html')).not.toHaveClass(/dark/)
 })
 
