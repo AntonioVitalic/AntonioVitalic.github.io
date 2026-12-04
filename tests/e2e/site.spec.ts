@@ -55,6 +55,7 @@ test('opens in English and remembers the language and theme', async ({ page, isM
   await expect(page.locator('#contact').getByRole('link', { name: 'Download resume' })).toHaveAttribute('href', '/cv/Resume_Antonio_Vitalic.pdf')
 
   if (isMobile) await page.getByRole('button', { name: 'Open menu' }).click()
+  await expect(page.getByRole('group', { name: 'Idioma / Language' }).getByRole('button')).toHaveText(['en', 'es'])
   await page.getByRole('button', { name: 'Español' }).click()
   await page.getByRole('button', { name: 'Usar tema claro' }).click()
 
