@@ -57,7 +57,7 @@ export default function App() {
 
   const languages = (
     <div role="group" aria-label="Idioma / Language" className="flex rounded-[3px] border border-line p-0.5">
-      {(['es', 'en'] as const).map((value) => (
+      {(['en', 'es'] as const).map((value) => (
         <button
           key={value}
           type="button"
